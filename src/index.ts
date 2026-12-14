@@ -6,6 +6,7 @@ import {
   DEFAULT_ECDSA_CURVE,
   ECDSA_CURVE,
   ECDSA_CURVE_INFO,
+  ECDSA_MULTIBASE_HEADERS,
   EXTRACTABLE,
   MULTIKEY_CONTEXT_V1_URL
 } from './constants.js'
@@ -101,6 +102,54 @@ export async function generate({
   keyPairInterface.id = id
   keyPairInterface.controller = controller
   return keyPairInterface
+}
+
+/**
+ * The key pair suite contract that a did:key driver registers, such as with
+ * `use({ keyPairClass })` of `@interop/did-method-key`. It covers all three
+ * supported ECDSA curves.
+ */
+export const EcdsaKeyPairClass = {
+  // The base58btc multibase prefixes of the P-256, P-384 and P-521 public
+  // keys, in that order.
+  multibaseHeaders: [...ECDSA_MULTIBASE_HEADERS],
+  /**
+   * Imports a public key pair from a `publicKeyMultibase` value.
+   *
+   * @param options {object}
+   * @param options.publicKeyMultibase {string} The multibase-encoded Multikey
+   *   public key.
+   * @returns {Promise<IECDSAKeyPair>} The imported key pair.
+   */
+  async from({
+    publicKeyMultibase
+  }: {
+    publicKeyMultibase: string
+  }): Promise<IECDSAKeyPair> {
+    return from({ publicKeyMultibase })
+  },
+  /**
+   * Generates a key pair. Takes the options of `generate()`.
+   *
+   * @param [options] {object}
+   * @param [options.seed] {Uint8Array} Not supported. ECDSA keys are generated
+   *   by WebCrypto, which has no deterministic mode.
+   * @throws {TypeError} If a `seed` is passed.
+   * @returns {Promise<IECDSAKeyPair>} The generated key pair.
+   */
+  async generate({
+    seed,
+    ...options
+  }: Parameters<typeof generate>[0] & {
+    seed?: Uint8Array
+  } = {}): Promise<IECDSAKeyPair> {
+    if (seed) {
+      throw new TypeError(
+        'Generating an ECDSA key from a "seed" is not supported.'
+      )
+    }
+    return generate(options)
+  }
 }
 
 // imports P-256 key pair from JSON Multikey

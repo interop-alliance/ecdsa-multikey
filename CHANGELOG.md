@@ -1,5 +1,14 @@
 # @interop/ecdsa-multikey ChangeLog
 
+## 3.1.0 - TBD
+
+### Added
+
+- Export `EcdsaKeyPairClass`, the suite contract a did:key driver registers
+  (`multibaseHeaders`, `from()` and `generate()`). Its headers are `zDna`,
+  `z82L` and `z2J9`, for P-256, P-384 and P-521. Its `generate()` throws a
+  `TypeError` when passed a `seed`.
+
 ## 3.0.0 - 2026-12-13
 
 ### Added

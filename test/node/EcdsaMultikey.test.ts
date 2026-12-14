@@ -19,6 +19,37 @@ describe('EcdsaMultikey', () => {
     })
   })
 
+  describe('EcdsaKeyPairClass', () => {
+    const { EcdsaKeyPairClass } = EcdsaMultikey
+
+    it('should list one multibase header for each curve', async () => {
+      expect(EcdsaKeyPairClass.multibaseHeaders).toEqual([
+        'zDna',
+        'z82L',
+        'z2J9'
+      ])
+    })
+
+    it('should generate a key pair for the requested curve', async () => {
+      const keyPair = await EcdsaKeyPairClass.generate({ curve: 'P-384' })
+      expect(keyPair.publicKeyMultibase?.startsWith('z82L')).toBe(true)
+    })
+
+    it('should import a key pair from a publicKeyMultibase', async () => {
+      const generated = await EcdsaKeyPairClass.generate()
+      const publicKeyMultibase = generated.publicKeyMultibase!
+      const keyPair = await EcdsaKeyPairClass.from({ publicKeyMultibase })
+      expect(keyPair.publicKeyMultibase).toBe(publicKeyMultibase)
+      expect(keyPair.secretKeyMultibase).toBeUndefined()
+    })
+
+    it('should reject a seed', async () => {
+      await expect(
+        EcdsaKeyPairClass.generate({ seed: new Uint8Array(32) })
+      ).rejects.toThrow('"seed" is not supported')
+    })
+  })
+
   describe('ECDSA_CURVE_INFO', () => {
     it('multibaseHeader should match generated public keys per curve', async () => {
       for (const info of Object.values(EcdsaMultikey.ECDSA_CURVE_INFO)) {
