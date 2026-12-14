@@ -11,7 +11,7 @@ export function createSigner({
   id,
   secretKey
 }: {
-  id?: string
+  id: string
   secretKey?: WebCryptoKey
 }): ISigner {
   if (!secretKey) {
@@ -24,9 +24,7 @@ export function createSigner({
   }
   return {
     algorithm: curve,
-    // `ISigner.id` is typed as required, but this library has historically
-    // allowed signing without a key id; preserve that behavior via this cast.
-    id: id as string,
+    id,
     async sign({ data }: { data: Uint8Array }): Promise<Uint8Array> {
       return new Uint8Array(
         await webcrypto.subtle.sign(algorithm, secretKey, data as BufferSource)

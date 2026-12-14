@@ -189,9 +189,30 @@ describe('error paths', () => {
 
   describe('factory', () => {
     it('createSigner() should throw without a secret key', () => {
-      expect(() => createSigner({})).toThrow(
+      expect(() => createSigner({ id: 'did:example:1#key' })).toThrow(
         '"secretKey" is required for signing.'
       )
+    })
+
+    it('signer() should throw for a key pair without an id', async () => {
+      const keyPair = await EcdsaMultikey.generate({ curve: 'P-256' })
+      expect(() => keyPair.signer()).toThrow(
+        'A signer() requires a key id to be set.'
+      )
+    })
+
+    it('didKeySigner() should sign as the did:key of the key pair', async () => {
+      const keyPair = await EcdsaMultikey.generate({ curve: 'P-256' })
+      const signer = keyPair.didKeySigner()
+      const { publicKeyMultibase } = keyPair
+      expect(signer.id).toBe(
+        `did:key:${publicKeyMultibase}#${publicKeyMultibase}`
+      )
+      expect(keyPair.id).toBeUndefined()
+
+      const data = new TextEncoder().encode('test data goes here')
+      const signature = await signer.sign({ data })
+      expect(await keyPair.verifier().verify({ data, signature })).toBe(true)
     })
 
     it('createVerifier() should throw without a public key', () => {
@@ -203,6 +224,7 @@ describe('error paths', () => {
     it('createSigner() should throw for an unsupported curve', () => {
       expect(() =>
         createSigner({
+          id: 'did:example:1#key',
           // @ts-expect-error minimal stand-in for a WebCrypto key
           secretKey: { algorithm: { namedCurve: 'P-999' } }
         })

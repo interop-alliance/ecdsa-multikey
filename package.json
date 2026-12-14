@@ -30,7 +30,7 @@
     "LICENSE"
   ],
   "dependencies": {
-    "@interop/data-integrity-core": "^8.9.0",
+    "@interop/data-integrity-core": "^8.13.0",
     "@scure/base": "^2.2.0"
   },
   "devDependencies": {

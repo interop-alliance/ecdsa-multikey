@@ -127,7 +127,10 @@ In order to perform a cryptographic signature, you need to create a `sign`
 function, and then invoke it.
 
 ```js
-const keyPair = EcdsaMultikey.generate({ curve: 'P-256' })
+const keyPair = await EcdsaMultikey.generate({
+  controller: 'did:example:1234',
+  curve: 'P-256'
+})
 
 const { sign } = keyPair.signer()
 
@@ -136,6 +139,31 @@ const data = new TextEncoder().encode('test data goes here')
 // Signing also outputs a Uint8Array, which you can serialize to text etc.
 const signature = await sign({ data })
 ```
+
+`signer()` throws if the key pair has no `id`. The `id` is set at import, or
+derived from the `controller` option. To sign with a key pair that has no `id`,
+use `didKeySigner()`. Its signer `id` is
+`did:key:<publicKeyMultibase>#<publicKeyMultibase>`.
+
+```js
+// no `id` or `controller` is given, so `keyPair.id` is undefined
+const keyPair = await EcdsaMultikey.generate({ curve: 'P-256' })
+
+const { id, sign } = keyPair.didKeySigner()
+
+id
+// 'did:key:zDna...#zDna...'
+
+const data = new TextEncoder().encode('test data goes here')
+const signature = await sign({ data })
+
+const { verify } = keyPair.verifier()
+await verify({ data, signature })
+// true
+```
+
+The key pair itself is not modified. A key pair that does have an `id` can also
+call `didKeySigner()` to sign as its did:key instead.
 
 ### Creating a verifier function
 

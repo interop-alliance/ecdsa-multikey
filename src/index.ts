@@ -300,6 +300,16 @@ async function _createKeyPairInterface({
     export: exportFn,
     signer() {
       const { id, secretKey } = keyPair
+      if (!id) {
+        throw new Error('A signer() requires a key id to be set.')
+      }
+      return createSigner({ id, secretKey })
+    },
+    // Signs as the key's own did:key, whatever `id` the key pair carries. The
+    // signer's `id` is `did:key:<publicKeyMultibase>#<publicKeyMultibase>`.
+    didKeySigner() {
+      const { secretKey, publicKeyMultibase } = keyPair
+      const id = `did:key:${publicKeyMultibase}#${publicKeyMultibase}`
       return createSigner({ id, secretKey })
     },
     verifier() {

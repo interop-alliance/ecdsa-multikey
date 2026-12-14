@@ -1,5 +1,17 @@
 # @interop/ecdsa-multikey ChangeLog
 
+## 3.0.0 - 2026-12-13
+
+### Added
+
+- `didKeySigner()`: returns a signer whose `id` is
+  `did:key:<publicKeyMultibase>#<publicKeyMultibase>`. Works for a key pair
+  without an `id`.
+
+### Changed
+
+- **BREAKING**: `signer()` throws if the key pair has no `id`.
+
 ## 2.4.2 - 2026-10-12
 
 ### Changed

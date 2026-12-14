@@ -8,7 +8,8 @@ import type {
   ILDContext,
   IMultikeyDocument,
   IPublicJWK,
-  ISecretJWK
+  ISecretJWK,
+  ISigner
 } from '@interop/data-integrity-core'
 
 // A WebCrypto key instance (the DOM/Node `CryptoKey`).
@@ -79,5 +80,9 @@ export interface IECDSAKeyPair extends AbstractKeyPair {
   export(
     options: ExportOptions & { raw: true }
   ): Promise<{ publicKey?: Uint8Array; secretKey?: Uint8Array }>
+  // Returns a signer identified under the key's own `did:key`. The signer's
+  // `id` is `did:key:<publicKeyMultibase>#<publicKeyMultibase>`. The key pair
+  // is not modified.
+  didKeySigner(): ISigner
   deriveSecret(options?: DeriveSecretOptions): Promise<Uint8Array>
 }

@@ -104,7 +104,7 @@ describe('EcdsaMultikey', () => {
     it('Multikey should import properly', async () => {
       const keyPair = await EcdsaMultikey.from(mockKeyEcdsaSecp256)
       const data = new TextEncoder().encode('test data goes here')
-      const signature = await keyPair.signer().sign({ data })
+      const signature = await keyPair.didKeySigner().sign({ data })
 
       expect(await keyPair.verifier().verify({ data, signature })).toBe(true)
     })

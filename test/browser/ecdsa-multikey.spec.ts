@@ -12,7 +12,7 @@ test('EcdsaMultikey generates, signs and verifies in the browser', async ({
     const EcdsaMultikey = await import('/dist/index.js')
     const keyPair = await EcdsaMultikey.generate({ curve: 'P-256' })
     const data = new TextEncoder().encode('test data goes here')
-    const signature = await keyPair.signer().sign({ data })
+    const signature = await keyPair.didKeySigner().sign({ data })
     return keyPair.verifier().verify({ data, signature })
   })
   expect(result).toBe(true)
