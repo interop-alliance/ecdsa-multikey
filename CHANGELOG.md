@@ -1,5 +1,11 @@
 # @interop/ecdsa-multikey ChangeLog
 
+## 3.1.1 - TBD
+
+### Changed
+
+- Document that `generate()` does not support a `seed`.
+
 ## 3.1.0 - 2026-12-13
 
 ### Added
