@@ -1,6 +1,6 @@
 {
   "name": "@interop/ecdsa-multikey",
-  "version": "3.0.0",
+  "version": "3.1.0",
   "description": "TypeScript/JavaScript library for generating and working with EcdsaMultikey key pairs.",
   "homepage": "https://github.com/interop-alliance/ecdsa-multikey",
   "repository": {

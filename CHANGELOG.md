@@ -1,6 +1,6 @@
 # @interop/ecdsa-multikey ChangeLog
 
-## 3.1.0 - TBD
+## 3.1.0 - 2026-12-13
 
 ### Added
 
